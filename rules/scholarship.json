@@ -1,0 +1,15 @@
+{
+  "scheme_id": "scholarship",
+  "verification": "UNVERIFIED",
+  "sources": [],
+  "stages": [
+    {"id":"defective", "owners":["you"], "action":"sch_action_defective", "verification":"UNVERIFIED"},
+    {"id":"pending_institute", "owners":["institute"], "action":"sch_action_pending_institute", "verification":"UNVERIFIED"},
+    {"id":"pending_officer", "owners":["system"], "action":"sch_action_pending_officer", "verification":"UNVERIFIED"},
+    {"id":"success_no_credit", "owners":["bank"], "action":"sch_action_success_no_credit", "verification":"UNVERIFIED"},
+    {"id":"failed", "owners":["you","bank"], "action":"sch_action_failed", "verification":"UNVERIFIED"},
+    {"id":"beneficiary_type_error", "owners":["institute"], "action":"sch_action_beneficiary_type_error", "verification":"UNVERIFIED"},
+    {"id":"sanctioned_not_initiated", "owners":["system"], "action":"sch_action_sanctioned_not_initiated", "verification":"UNVERIFIED"},
+    {"id":"not_sure", "owners":["unknown"], "action":"sch_action_not_sure", "verification":"UNVERIFIED"}
+  ]
+}
