@@ -17,6 +17,10 @@ npm run preview
 
 For an offline check, open the preview in a browser once online, wait for the service worker to install, then switch the browser offline and reload. Offline availability requires that initial visit.
 
+## Public landing and local app
+
+`/` is the public project landing page. `/app` opens the existing local-first application; the existing screen paths (such as `/ledger`, `/documents` and `/dashboard`) remain available, and `/app/...` paths are supported as well. `/login` and `/signup` are informational UI previews only. This repository has no authentication provider or login backend, so those pages do not accept credentials and the local app is not protected by an account.
+
 ## Libraries
 
 React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, Dexie (IndexedDB), vite-plugin-pwa, Noto Sans Kannada via Fontsource, @indic-transliteration/sanscript (bundled locally), Vitest, Chart.js and react-chartjs-2.
