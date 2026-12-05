@@ -1,0 +1,8 @@
+{
+  "scheme_id": "gruha",
+  "type": "recurring_cash",
+  "amount_inr": 2000,
+  "frequency": "monthly",
+  "verification": "UNVERIFIED",
+  "sources": []
+}
