@@ -1,0 +1,5 @@
+flask>=3.0
+# Optional: spoken Kannada on devices without a Kannada voice (needs internet)
+# gTTS>=2.5
+# Optional: HTTPS=1 for microphone use from a phone on the same Wi-Fi
+# cryptography

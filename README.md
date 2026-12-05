@@ -1,84 +1,78 @@
-# Saarkara Connect — Phase 8
+# Sarkaara-Connect: why is my scheme money not coming?
+Theme: **Connectivity** (link between people and government). HackBites 4.0.
 
-A local-first prototype for people with delayed benefit or scholarship payments. Personal details remain on the device. An optional, separately confirmed dashboard submission can send limited derived fields and an area PIN when configured; combined details can still be identifying. Kannada translations need native-speaker review.
+A help desk in Kannada and English for **Gruha Lakshmi**, **SSP** and **NSP** that
+1. scans documents on the device,
+2. finds mismatches and missing items,
+3. says what to do and which office to visit,
+4. compares missed payments with similar people in the taluk, and
+5. gives Anganwadi, ward and district officers a live picture.
 
-## Setup
+## Run it
+Needs Python 3.9+.
 
-Requires Node.js 20.19+ or 22.12+ and npm.
+- Windows: double-click `run.bat`
+- Mac / Linux: `./run.sh`
+- Manual: `pip install -r requirements.txt` then `python app.py`
 
-```sh
-npm install
-npm run dev
-npm test
-npm run eval
-npm run build
-npm run preview
-```
+Open http://127.0.0.1:5000 (use Chrome or Edge). The first run installs packages, so it needs internet. After that, scanning and checks work offline.
+Demo data is created automatically on first start. To reset it, delete `data/sahaya.db`.
 
-For an offline check, open the preview in a browser once online, wait for the service worker to install, then switch the browser offline and reload. Offline availability requires that initial visit.
+| Officer dashboard (`/dashboard`) | PIN | Sees |
+|---|---|---|
+| Anganwadi head | 1111 | Ward 1, Sira: cases, follow-up, assisted mode |
+| Ward head | 2222 | Same ward |
+| District officer | 3333 | Counts for all districts, no names |
 
-## Public landing and local app
+**On a phone (same Wi-Fi):** `HOST=0.0.0.0 HTTPS=1 python app.py` after `pip install cryptography`, then open `https://<laptop-ip>:5000` and accept the warning. Windows: `set HOST=0.0.0.0` and `set HTTPS=1` first. Use only on a network you trust, and change the PINs (`SAHAYA_PIN_ANGANWADI`, `SAHAYA_PIN_WARD`, `SAHAYA_PIN_DISTRICT`).
 
-`/` is the public project landing page. `/app` opens the existing local-first application; the existing screen paths (such as `/ledger`, `/documents` and `/dashboard`) remain available, and `/app/...` paths are supported as well. `/login` and `/signup` are informational UI previews only. This repository has no authentication provider or login backend, so those pages do not accept credentials and the local app is not protected by an account.
+## Demo story (use the sheets in `samples/`)
+1. Choose Gruha Lakshmi, give consent, pick **Tumakuru / Sira / Ward 1**.
+2. Upload `lakshmamma_1_aadhaar`, `lakshmamma_2_ration_mismatch`, `lakshmamma_3_bank`.
+3. Answer: approved, resident yes, tax no, government job no, then yes to the rest.
+4. Mark June to September 2026 as came, October and November as not come.
+5. Result: **name mismatch** (Lakshmamma / K Lakshmi), go to the Food office.
+6. Go back and change the ration name to `ಲಕ್ಷ್ಮಮ್ಮ` (the corrected card). Result: **likely system delay**.
+7. Choose **Mysuru / Hunsur** instead. Result: **problem is in her own record**, check bank and CDPO.
 
-## Libraries
+## How the "system or me?" decision works
+For each missed month: share of comparable people in the same taluk (no document errors, bank and approval confirmed) who also missed it.
 
-React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, Dexie (IndexedDB), vite-plugin-pwa, Noto Sans Kannada via Fontsource, @indic-transliteration/sanscript (bundled locally), Vitest, Chart.js and react-chartjs-2.
+| Share who missed | Verdict |
+|---|---|
+| fewer than 10 people reporting | not enough data, no guess |
+| 60% or more | likely system or government delay |
+| 30% to 59% | unclear |
+| under 30% | likely her own record |
 
-## Structure
+The thresholds are our design choice and need calibration with real data. Even for a system delay, the app tells her to register a complaint and keep the number.
 
-`src/db` contains local storage; `src/i18n` contains translations. Screens are in `src/screens`, shared navigation is in `src/components`, and ledger and document comparisons are in `src/engine`. `rules` holds scheme data, including an explicitly unverified amount; `eval` and `docs` are reserved for evaluation and documentation. The ledger and optional typed document details are stored on this device; document photos and PDFs may be viewed temporarily in memory on the Documents screen, with optional user-initiated on-device OCR and no file storage or upload; made-up SAMPLE data is marked. Document comparisons indicate possible mismatches, not causes of delayed payments. Gruha Lakshmi triage is guidance based on unverified draft routes. Area signals are made-up SAMPLE data only and are removed when inputs are edited. The written request and follow-up are available for Gruha Lakshmi. Scholarship status, draft triage and written requests are available; all stage guidance is UNVERIFIED.
+## Privacy
+- Consent is required before any check. Saving a case is a separate, optional consent.
+- Photos are read in the browser and never uploaded.
+- Only the last 4 digits of Aadhaar and account are asked for; long numbers are masked on the server.
+- Officers see names only for their own ward. District view is counts only.
+- A saved case can be deleted by the person from the result screen.
 
-## AI use log
+## Honest limitations
+- **Peer data is synthetic.** There is no government API connected. The Tumakuru gap was created on purpose for the demo.
+- Reports are self-declared and could be wrong or faked.
+- Photo reading makes mistakes, more in Kannada and handwriting, so the person must confirm each field. The sample sheets are clean printed text; real cards are harder.
+- It cannot verify that a document is genuine or look up real application status.
+- Voice depends on the device. Without a Kannada voice, the optional gTTS fallback needs internet and sends the spoken text to Google. Voice answers use the browser's recognition service, which usually needs internet.
+- Demo PINs and the built-in server are not for production.
+- Rules were collected on 6 Dec 2026, largely from non-official websites. Verify with the CDPO office or official portals. Have a native speaker review the Kannada.
 
-- Phase 1 scaffold and documentation created with OpenAI Codex; team review and Kannada native-speaker review are needed.
+## Layout
+    app.py            routes, privacy scrubbing, officer access
+    core/names.py     name matching and Kannada transliteration
+    core/rules.py     document and eligibility checks
+    core/peers.py     system-delay analysis
+    core/content.py   schemes, questions, offices (edit rules here)
+    core/seed.py      synthetic demo data
+    static/           web app, OCR, voice, dashboard
+    tests/            python -m unittest
+    docs/             code explanation and pitch notes
 
-- Phase 2 ledger scaffold and tests created with OpenAI Codex; Kannada native-speaker review is needed.
-
-- Phase 3 document comparison and tests created with OpenAI Codex; Kannada native-speaker review is needed.
-
-- Phase 4 draft triage and SAMPLE personas created with OpenAI Codex; routes are UNVERIFIED and Kannada needs native-speaker review.
-
-- Phase 5 written request and follow-up created with OpenAI Codex; Kannada and unverified rules need review.
-
-- Phase 6A scholarship flow created with OpenAI Codex; scholarship guidance and Kannada need review.
-
-## Cross-script names
-
-Kannada names are transliterated with Sanscript only when compared with a Latin-script name. The app keeps the original text and presents the Latin reading. It uses limited cross-script spelling equivalences for vowel length (including ee/i and oo/u), v/w, sibilants and aspirated consonants; doubled consonants are retained. A match is tentative and needs confirmation. Kannada initials with a period, such as ಕೆ., are treated as initials. Same-script names use the existing comparison.
-
-The installed Sanscript package declares a TOML dependency with npm audit advisories and no upstream fix. The app uses the bundled transliterator, not a TOML parser; dependency updates should be reviewed.
-
-- Phase 6B cross-script matching created with OpenAI Codex; transliteration and Kannada text require native-speaker review.
-
-## Dashboard and optional sharing
-
-Without configuration or a working connection, the dashboard uses entirely made-up SAMPLE data. To enable the optional demo backend, apply [schema.sql](./supabase/schema.sql) in a new Supabase project, then copy `.env.example` to `.env.local` and fill in the project URL and **anon/publishable key only**. Never use a service-role or secret key. Restart the app after changing environment variables. No live dashboard data is used by triage.
-
-A user must enable sharing in Privacy, enter an area PIN, review the exact enumerated fields and press Share. SAMPLE records are never uploaded. Names, DOB, addresses and free text are excluded. A PIN combined with other fields can still identify someone; this is not a guarantee of anonymity. Consent can be turned off in Privacy. Submissions are not automatically deleted by clearing local data.
-
-The table is insert-only for anon, with no direct reads, updates or deletes. Summary views intentionally execute with their owner’s rights to aggregate the RLS-protected table and suppress groups below five. No totals or percentages are displayed. Thresholds alone do not prevent re-identification or all differencing attacks across overlapping breakdowns or releases. This is demo-grade, has **no abuse protection**, and is not ready for sensitive real-world data or deployment without further privacy, database and security review. The SQL comments contain example permission checks.
-
-- Phase 7 SAMPLE dashboard, draft SQL and opt-in connection created with OpenAI Codex; Kannada needs native-speaker review.
-
-## Evaluation and demo
-
-`npm run eval` runs made-up, team-written cases in [cases.csv](./eval/cases.csv) and reports results by category. It is not an independent real-world accuracy study. See the [demo script](./docs/demo-script.md), [privacy check](./docs/privacy-check.md), and [known limitations](./docs/known-limitations.md).
-
-- Phase 8 evaluation and fixes created with OpenAI Codex; see the linked documents for what was and was not verified.
-
-## Optional result voice
-
-Kannada result audio uses local files generated separately with ElevenLabs; English uses only a local English system speech voice. Playback is opt-in. No Kannada clips are included until a developer generates and reviews them. See the [voice scripts and generation instructions](./docs/voice-script.md); generation sends only fixed Kannada text to ElevenLabs and is not part of the offline application flow.
-
-## Temporary document viewer
-
-The Documents screen can temporarily display a JPEG, PNG, WebP or PDF (up to 10 MB) to help users type details themselves. The app creates an in-memory object URL, does not store or upload the file or filename, and revokes the URL when removed, replaced, when a persona is loaded, on a scheme change, or when leaving the page. Clear all data is reached after leaving Documents, which also revokes the URLs. PDFs include an Open link for browsers that cannot display an inline preview. Optional experimental OCR runs on-device for images only, after the user requests it. It does not automatically change or save fields; the user can choose a filtered suggestion, edit it, and press Save. A PDF opened in a separate browser tab is managed by that tab and should be closed separately.
-
-## Experimental on-device OCR
-
-The optional Documents viewer can read JPEG, PNG and WebP images in English and Kannada using the locally bundled Tesseract.js worker, core and language data; PDF OCR is not supported. Nothing is read automatically. Raw images and recognized text are held only in memory and are not logged or sent; likely identification, account and phone-number lines are filtered before display. The digit filter is conservative and imperfect, especially if OCR misreads characters. Check the text against the document before selecting it. A selected suggestion changes only an editable field; it is saved only when the user presses Save.
-
-The first OCR run needs the app assets available from the same-origin server. Worker, core and language files are loaded only when OCR is requested and cached locally by the service worker; after a successful online OCR run with the service worker active, the same device can use cached OCR assets offline. A first-ever offline run cannot load uncached OCR assets; manual typing remains available. OCR assets add approximately 8.9 MB for a typical first run (one core variant plus both compressed language models and worker), before HTTP compression; the deployed build contains about 16.7 MB of OCR assets including three device-specific core variants.
-
-Fictional browser tests recognized English “SAMPLE MEENA” as “SAMPLE MEENA” and Kannada “ಮಾದರಿ ಹೆಸರು ಮೀನಾ” as “ಮಾದರಿ ಹೆಸರು ಮೀನಾ”. Cached English and Kannada runs recognized “SAMPLE RAVI” and “ಮಾದರಿ ಹೆಸರು ಮೀನಾ” while network probes were blocked. In a fresh offline preview without cached OCR assets, OCR failed with a manual-typing message as intended. Tesseract emitted a generic `segsearch_max_futile_classifications` parameter warning; no OCR text was in that warning. This is not a real-world accuracy study. Kannada wording and recognition need native-speaker review.
+## Disclosure
+Built with the help of an AI coding assistant (allowed by the rule book if the team can explain every part). Third-party components are listed in `THIRD_PARTY.md`.

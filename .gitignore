@@ -1,5 +1,4 @@
-node_modules/
-dist/
-*.local
-coverage/
-*.tsbuildinfo
+.venv/
+__pycache__/
+data/*.db
+.env
