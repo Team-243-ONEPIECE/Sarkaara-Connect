@@ -1,4 +1,4 @@
-# Saarkara Connect — Phase 4
+# Saarkara Connect — Phase 5
 
 A local-first prototype for people with delayed benefit or scholarship payments. No data is sent anywhere. Kannada translations need native-speaker review.
 
@@ -22,7 +22,7 @@ React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, D
 
 ## Structure
 
-`src/db` contains local storage; `src/i18n` contains translations. Screens are in `src/screens`, shared navigation is in `src/components`, and ledger and document comparisons are in `src/engine`. `rules` holds scheme data, including an explicitly unverified amount; `eval` and `docs` are reserved for evaluation and documentation. The ledger and optional document details are stored on this device; made-up SAMPLE data is marked. Document comparisons indicate possible mismatches, not causes of delayed payments. Gruha Lakshmi triage is guidance based on unverified draft routes. Area signals are made-up SAMPLE data only and are removed when inputs are edited. Scholarship triage and letter generation remain placeholders.
+`src/db` contains local storage; `src/i18n` contains translations. Screens are in `src/screens`, shared navigation is in `src/components`, and ledger and document comparisons are in `src/engine`. `rules` holds scheme data, including an explicitly unverified amount; `eval` and `docs` are reserved for evaluation and documentation. The ledger and optional document details are stored on this device; made-up SAMPLE data is marked. Document comparisons indicate possible mismatches, not causes of delayed payments. Gruha Lakshmi triage is guidance based on unverified draft routes. Area signals are made-up SAMPLE data only and are removed when inputs are edited. The written request and follow-up are available for Gruha Lakshmi. Scholarship triage and letters remain placeholders.
 
 ## AI use log
 
@@ -33,3 +33,5 @@ React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, D
 - Phase 3 document comparison and tests created with OpenAI Codex; Kannada native-speaker review is needed.
 
 - Phase 4 draft triage and SAMPLE personas created with OpenAI Codex; routes are UNVERIFIED and Kannada needs native-speaker review.
+
+- Phase 5 written request and follow-up created with OpenAI Codex; Kannada and unverified rules need review.
