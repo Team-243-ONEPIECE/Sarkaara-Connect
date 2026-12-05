@@ -18,9 +18,11 @@ export function triage(rule:TriageRule, record:DocumentRecord | undefined, ledge
  const reasons=[...findings];
  const base={reasons,routes,verification:rule.verification,...(area ? {area} : {})};
  if(findings.size) return {...base,owners:strong?['you','system']:['you'],headline:'headline_paperwork',confidence:'likely',reasons:strong?[...reasons,'reason_systemic']:reasons};
- const compared=compareNames(ref.name,(docs.passbook ?? empty).name).flags[0]!=='NOT_COMPARED';
- if(gap && strong && compared && !medium) return {...base,owners:['system'],headline:'headline_system',confidence:'probably',reasons:['reason_shared_gap']};
- if(gap && strong) return {...base,owners:['unknown'],headline:'headline_check',confidence:'cant_tell',reasons:[...(compared?[]:['reason_compare_names']),...(medium?['reason_review_medium']:[]),'reason_shared_gap']};
+ const nameComparison=compareNames(ref.name,(docs.passbook ?? empty).name);
+ const compared=nameComparison.flags[0]!=='NOT_COMPARED';
+ const confirmSpelling=nameComparison.flags.includes('TRANSLITERATED_MATCH');
+ if(gap && strong && compared && !medium && !confirmSpelling) return {...base,owners:['system'],headline:'headline_system',confidence:'probably',reasons:['reason_shared_gap']};
+ if(gap && strong) return {...base,owners:['unknown'],headline:'headline_check',confidence:'cant_tell',reasons:[...(compared?[]:['reason_compare_names']),...(medium?['reason_review_medium']:[]),...(confirmSpelling?['reason_confirm_spelling']:[]),'reason_shared_gap']};
  if(gap) return {...base,owners:['unknown'],headline:'headline_unknown',confidence:'cant_tell',reasons:['reason_gap']};
  const entered=ledger.hasEntries || Object.values(docs).some(doc=>doc && Object.values(doc).some(value=>value.trim())) || !!record && Object.values(record.answers).some(value=>value!=='unsure');
  return {...base,owners:['none'],headline:entered?'headline_none':'headline_empty',confidence:'cant_tell',reasons:[]};

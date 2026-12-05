@@ -18,3 +18,4 @@ describe('triage',()=>{
  it('does not treat an invalid date as a blocking mismatch',()=>{const r=record();r.documents.aadhaar!.dob='bad';r.documents.passbook!.dob='2000-01-01';expect(triage(rule,r,none).owners).toEqual(['none']);});
  it('returns unknown with a gap and no strong signal',()=>expect(triage(rule,record(),gap)).toMatchObject({owners:['unknown'],headline:'headline_unknown'}));
 });
+it('requires spelling confirmation before using a cross-script match to infer a system issue',()=>{const r=record();r.documents.aadhaar=doc('ರವಿ');r.documents.passbook=doc('Ravi');expect(triage(rule,r,gap,signal(5,10))).toMatchObject({owners:['unknown'],confidence:'cant_tell',reasons:expect.arrayContaining(['reason_confirm_spelling'])});});

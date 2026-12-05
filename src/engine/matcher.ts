@@ -1,8 +1,9 @@
-export type Flag = 'EXACT' | 'FORMAT_ONLY' | 'WORD_ORDER' | 'INITIAL_VS_FULL' | 'SPELLING_VARIANT' | 'PARTIAL_NAME_DIFFERENCE' | 'MISSING_TOKEN' | 'DIFFERENT_NAME' | 'NOT_COMPARED' | 'DOB_FORMAT' | 'DOB_MISMATCH' | 'INVALID_DATE' | 'PINCODE_MISMATCH' | 'ADDRESS_PARTIAL';
+import { crossScriptReadings, crossScriptPhonetic } from './transliterate';
+export type Flag = 'TRANSLITERATED_MATCH' | 'EXACT' | 'FORMAT_ONLY' | 'WORD_ORDER' | 'INITIAL_VS_FULL' | 'SPELLING_VARIANT' | 'PARTIAL_NAME_DIFFERENCE' | 'MISSING_TOKEN' | 'DIFFERENT_NAME' | 'NOT_COMPARED' | 'DOB_FORMAT' | 'DOB_MISMATCH' | 'INVALID_DATE' | 'PINCODE_MISMATCH' | 'ADDRESS_PARTIAL';
 export type Severity = 'info' | 'medium' | 'high';
 export type MatchResult = { flags: Flag[]; severity: Severity; possibleSwap?: boolean };
 export const thresholds = { shortSpellingMin: 4, longSpellingMin: 7, shortDistance: 1, longDistance: 2, sharedPrefix: 5 } as const;
-const severity: Record<Flag, Severity> = { EXACT:'info', FORMAT_ONLY:'info', WORD_ORDER:'medium', INITIAL_VS_FULL:'medium', SPELLING_VARIANT:'medium', PARTIAL_NAME_DIFFERENCE:'high', MISSING_TOKEN:'high', DIFFERENT_NAME:'high', NOT_COMPARED:'info', DOB_FORMAT:'info', DOB_MISMATCH:'high', INVALID_DATE:'high', PINCODE_MISMATCH:'high', ADDRESS_PARTIAL:'medium' };
+const severity: Record<Flag, Severity> = { TRANSLITERATED_MATCH:'info', EXACT:'info', FORMAT_ONLY:'info', WORD_ORDER:'medium', INITIAL_VS_FULL:'medium', SPELLING_VARIANT:'medium', PARTIAL_NAME_DIFFERENCE:'high', MISSING_TOKEN:'high', DIFFERENT_NAME:'high', NOT_COMPARED:'info', DOB_FORMAT:'info', DOB_MISMATCH:'high', INVALID_DATE:'high', PINCODE_MISMATCH:'high', ADDRESS_PARTIAL:'medium' };
 function result(flags: Flag[], possibleSwap = false): MatchResult {
  const rank = { info: 0, medium: 1, high: 2 };
  return { flags, severity: flags.reduce<Severity>((highest, flag) => rank[severity[flag]] > rank[highest] ? severity[flag] : highest, 'info'), ...(possibleSwap ? { possibleSwap: true } : {}) };
@@ -26,9 +27,15 @@ function relation(a: string, b: string): { flag: Flag | null; cost: number } {
  if (prefix >= thresholds.sharedPrefix) return {flag:'PARTIAL_NAME_DIFFERENCE',cost:3};
  return {flag:'DIFFERENT_NAME',cost:5};
 }
-export function compareNames(left: string, right: string): MatchResult {
+export function compareNames(left: string, right: string, allowCrossScript = true): MatchResult {
  if (!left.trim() || !right.trim()) return result(['NOT_COMPARED']);
  if (left === right) return result(['EXACT']);
+ const cross=allowCrossScript ? crossScriptReadings(left,right) : null;
+ if(cross) {
+  const a=crossScriptPhonetic(normalizeName(cross.left)), b=crossScriptPhonetic(normalizeName(cross.right));
+  if(a && a===b) return result(['TRANSLITERATED_MATCH']);
+  return compareNames(a,b,false);
+ }
  const a=normalizeName(left).split(' ').filter(Boolean), b=normalizeName(right).split(' ').filter(Boolean);
  if (!a.length || !b.length) return result(['NOT_COMPARED']);
  if (a.join(' ') === b.join(' ')) return result(['FORMAT_ONLY']);

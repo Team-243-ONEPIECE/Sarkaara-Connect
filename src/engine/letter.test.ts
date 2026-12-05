@@ -13,3 +13,4 @@ describe('letter builder',()=>{
 });
 
 it('does not put the Kannada review notice in printable text',()=>{const result=buildLetter([entry('2026-01','not_received',true)],rec,2000,'kn')!;expect(result).not.toContain('ಕನ್ನಡ ಅನುವಾದವನ್ನು ಮಾತೃಭಾಷಿಕರು ಪರಿಶೀಲಿಸಬೇಕಿದೆ');expect(result).toContain('SAMPLE');expect(result).toContain('UNVERIFIED');});
+it('includes the cautious cross-script explanation in both languages',()=>{const r={...rec,documents:{aadhaar:{name:'ರವಿ',dob:'',address:''},passbook:{name:'Ravi',dob:'',address:''}}};expect(buildLetter([entry('2026-01','not_received')],r,2000,'en')).toContain('appears to match across scripts; please confirm');expect(buildLetter([entry('2026-01','not_received')],r,2000,'kn')).toContain('ಬೇರೆ ಲಿಪಿಗಳಲ್ಲಿ');});

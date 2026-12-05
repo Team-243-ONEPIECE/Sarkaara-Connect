@@ -1,4 +1,4 @@
-# Saarkara Connect — Phase 6A
+# Saarkara Connect — Phase 6B
 
 A local-first prototype for people with delayed benefit or scholarship payments. No data is sent anywhere. Kannada translations need native-speaker review.
 
@@ -18,7 +18,7 @@ For an offline check, open the preview in a browser once online, wait for the se
 
 ## Libraries
 
-React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, Dexie (IndexedDB), vite-plugin-pwa, Noto Sans Kannada via Fontsource, and Vitest.
+React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, Dexie (IndexedDB), vite-plugin-pwa, Noto Sans Kannada via Fontsource, @indic-transliteration/sanscript (bundled locally), and Vitest.
 
 ## Structure
 
@@ -37,3 +37,11 @@ React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, D
 - Phase 5 written request and follow-up created with OpenAI Codex; Kannada and unverified rules need review.
 
 - Phase 6A scholarship flow created with OpenAI Codex; scholarship guidance and Kannada need review.
+
+## Cross-script names
+
+Kannada names are transliterated with Sanscript only when compared with a Latin-script name. The app keeps the original text and presents the Latin reading. It uses limited cross-script spelling equivalences for vowel length (including ee/i and oo/u), v/w, sibilants and aspirated consonants; doubled consonants are retained. A match is tentative and needs confirmation. Kannada initials with a period, such as ಕೆ., are treated as initials. Same-script names use the existing comparison.
+
+The installed Sanscript package declares a TOML dependency with npm audit advisories and no upstream fix. The app uses the bundled transliterator, not a TOML parser; dependency updates should be reviewed.
+
+- Phase 6B cross-script matching created with OpenAI Codex; transliteration and Kannada text require native-speaker review.
