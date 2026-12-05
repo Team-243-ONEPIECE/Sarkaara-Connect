@@ -60,3 +60,6 @@ i18n.addResourceBundle('kn', 'translation', {
   publicFooter: 'ಸ್ಥಳೀಯವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮಾದರಿ. ಮಾರ್ಗದರ್ಶನ ಅಧಿಕೃತ ಸ್ಥಿತಿಯಲ್ಲ.'
 }, true, true);
 export default i18n;
+
+i18n.addResourceBundle('en','translation',{areaPin:'Area PIN (6 digits)',areaButton:'Check my area (online)',areaMatched:'Possible wider delay.',areaCount:'{{n}} of {{total}} reports',areaNotice:'Unverified community reports. This does not confirm the reason.',area_no_match:'No matching area signal was found. The local result is unchanged.',area_offline:'You are offline. The local result is unchanged.',area_unconfigured:'Area checking is not configured. The local result is unchanged.',area_error:'Area checking failed. The local result is unchanged.'},true,true);
+i18n.addResourceBundle('kn','translation',{areaPin:'ಪ್ರದೇಶದ ಪಿನ್ (6 ಅಂಕೆಗಳು)',areaButton:'ನನ್ನ ಪ್ರದೇಶವನ್ನು ಪರಿಶೀಲಿಸಿ (ಆನ್‌ಲೈನ್)',areaMatched:'ವ್ಯಾಪಕ ವಿಳಂಬವಿರಬಹುದು.',areaCount:'{{total}} ವರದಿಗಳಲ್ಲಿ {{n}}',areaNotice:'ಪರಿಶೀಲಿಸದ ಸಮುದಾಯ ವರದಿಗಳು. ಇದು ಕಾರಣವನ್ನು ದೃಢಪಡಿಸುವುದಿಲ್ಲ.',area_no_match:'ಹೊಂದುವ ಪ್ರದೇಶದ ಸೂಚನೆ ಸಿಕ್ಕಿಲ್ಲ. ಸ್ಥಳೀಯ ಫಲಿತಾಂಶ ಬದಲಾಗಿಲ್ಲ.',area_offline:'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ಸ್ಥಳೀಯ ಫಲಿತಾಂಶ ಬದಲಾಗಿಲ್ಲ.',area_unconfigured:'ಪ್ರದೇಶ ಪರಿಶೀಲನೆ ಸಿದ್ಧವಾಗಿಲ್ಲ. ಸ್ಥಳೀಯ ಫಲಿತಾಂಶ ಬದಲಾಗಿಲ್ಲ.',area_error:'ಪ್ರದೇಶ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. ಸ್ಥಳೀಯ ಫಲಿತಾಂಶ ಬದಲಾಗಿಲ್ಲ.'},true,true);
