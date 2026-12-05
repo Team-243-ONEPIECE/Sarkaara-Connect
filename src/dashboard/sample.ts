@@ -1,0 +1,4 @@
+import type {SampleRecord} from './aggregate';
+// Entirely made-up SAMPLE data, including the area PINs.
+const group=(scheme:SampleRecord['scheme'],count:number,owner:SampleRecord['owner'],issue:string,gapStart:string|null,stage:string|null):SampleRecord[]=>Array.from({length:count},()=>({scheme,areaPin:'560001',owner,issues:[issue],gapStart,gapLength:gapStart?2:null,stage}));
+export const sampleRecords:SampleRecord[]=[...group('gruha',10,'you','name_mismatch','2026-01',null),...group('gruha',7,'system','not_seeded','2026-02',null),...group('gruha',4,'unknown','account_inactive','2026-03',null),...group('scholarship',8,'institute','name_mismatch',null,'pending_institute'),...group('scholarship',6,'bank','not_seeded',null,'success_no_credit'),...group('scholarship',4,'unknown','account_inactive',null,'failed')];
