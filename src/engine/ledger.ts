@@ -16,7 +16,7 @@ export function summarizeLedger(months: string[], entries: LedgerEntry[], amount
     const status = statuses.get(month) ?? 'unknown';
     if (status === 'received') { currentGap = null; run = null; }
     else if (status === 'not_received') {
-      run = run ? { ...run, length: run.length + 1 } : { start: month, length: 1 };
+      run = run === null ? { start: month, length: 1 } : { start: (run as { start: string; length: number }).start, length: (run as { start: string; length: number }).length + 1 };
       currentGap = run;
     } else { run = null; }
   }
