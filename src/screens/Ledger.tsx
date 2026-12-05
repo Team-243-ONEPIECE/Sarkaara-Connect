@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import rule from '../../rules/gruha_lakshmi.json';
 import { db, type LedgerEntry } from '../db';
+import { invalidateSampleSignal } from '../db/sample';
 import { lastTwelveMonths, summarizeLedger } from '../engine/ledger';
 
 type Status = LedgerEntry['status'];
@@ -21,6 +22,7 @@ export function Ledger({ scheme, onError }: { scheme: string; onError: () => voi
   async function update(month: string, status: Status) {
     setBusy(true);
     try {
+      await invalidateSampleSignal();
       await db.transaction('rw', db.ledger, async () => {
         const existing = await db.ledger.where('[schemeId+month]').equals([scheme, month]).first();
         await db.ledger.put({ ...existing, schemeId: scheme, month, status, sample: false });
