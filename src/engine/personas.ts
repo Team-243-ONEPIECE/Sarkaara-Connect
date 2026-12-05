@@ -11,3 +11,7 @@ export function makePersona(persona:Persona, now=new Date()): {record:DocumentRe
  const signal=persona==='lakshmamma'?undefined:{start:months[10],length:2,n:31,total:40};
  return {record,entries,signal};
 }
+// A stored signal is usable only while every relevant input is still sample data.
+export function sampleSignalFor(record:DocumentRecord | undefined, entries:LedgerEntry[], signal:AreaSignal | undefined, dirty:boolean):AreaSignal | undefined {
+ return !dirty && record?.sample && entries.length>0 && entries.every(entry=>entry.sample) ? signal : undefined;
+}

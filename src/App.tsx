@@ -8,7 +8,7 @@ import { Consent } from './screens/Consent';
 import { Placeholder } from './screens/Placeholder';
 import { Ledger } from './screens/Ledger';
 import { Documents } from './screens/Documents';
-import { Differences } from './screens/Differences';
+import { Result } from './screens/Result';
 export function App() {
  const { i18n } = useTranslation(); const { pathname } = useLocation();
  const [scheme, setScheme] = useState(''); const [share, setShare] = useState(false); const [error, setError] = useState(false);
@@ -16,8 +16,7 @@ export function App() {
  const index = steps.indexOf(pathname);
  useEffect(() => { db.settings.toArray().then(rows => { const values = Object.fromEntries(rows.map(x => [x.key, x.value])); if (typeof values.scheme === 'string') setScheme(values.scheme); if (typeof values.consent === 'boolean') setShare(values.consent); if (typeof values.language === 'string') void i18n.changeLanguage(values.language); }).catch(() => setError(true)); }, [i18n]);
  useEffect(() => { document.documentElement.lang = i18n.language; }, [i18n.language]);
- void documentsDirty;
  const setStorageError = useCallback(() => setError(true), []);
  const save = (key: string, value: string | boolean) => { void db.settings.put({ key, value }).catch(() => setError(true)); };
- return <Layout index={index} scheme={scheme} error={error} saveLanguage={value => save('language', value)}>{index === 0 ? <Home scheme={scheme} onSelect={value => { setScheme(value); save('scheme', value); }} /> : index === 1 ? <Consent share={share} onChange={value => { setShare(value); save('consent', value); }} /> : index === 2 ? <Ledger scheme={scheme} onError={setStorageError} /> : index === 3 ? <Documents scheme={scheme} onError={setStorageError} onDirty={setDocumentsDirty} /> : index === 4 ? <Differences scheme={scheme} onError={setStorageError} /> : <Placeholder dashboard={index === -1} />}</Layout>;
+ return <Layout index={index} scheme={scheme} error={error} saveLanguage={value => save('language', value)}>{index === 0 ? <Home scheme={scheme} onSelect={value => { setScheme(value); save('scheme', value); }} /> : index === 1 ? <Consent share={share} onChange={value => { setShare(value); save('consent', value); }} /> : index === 2 ? <Ledger scheme={scheme} onError={setStorageError} /> : index === 3 ? <Documents scheme={scheme} onError={setStorageError} onDirty={setDocumentsDirty} /> : index === 4 ? <Result scheme={scheme} onError={setStorageError} dirty={documentsDirty} /> : <Placeholder dashboard={index === -1} />}</Layout>;
 }
