@@ -1,0 +1,9 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+export const steps = ['/', '/consent', '/ledger', '/documents', '/result', '/letter'];
+export const names = ['home', 'consent', 'ledger', 'documents', 'result', 'letter'];
+export function Layout({ children, index, scheme, error, saveLanguage }: { children: ReactNode; index: number; scheme: string; error: boolean; saveLanguage: (language: string) => void }) {
+ const { t, i18n } = useTranslation();
+ return <div className="min-h-screen"><header className="bg-teal-950 text-white"><div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 p-4"><Link className="text-xl font-bold" to="/">{t('app')}</Link><label className="flex items-center gap-2">{t('language')} <select className="rounded p-2 text-black" value={i18n.language} onChange={e => { void i18n.changeLanguage(e.target.value); saveLanguage(e.target.value); }}><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select></label></div></header><main className="mx-auto max-w-3xl p-4 sm:p-8">{i18n.language === 'kn' && <p className="mb-4 text-sm">{t('review')}</p>}{error && <p role="alert" className="mb-4 rounded bg-red-100 p-4 text-red-950">{t('storageError')}</p>}<h1 className="mb-6 text-3xl font-bold">{t(index >= 0 ? names[index] : 'dashboard')}</h1>{children}<nav className="mt-10 flex flex-wrap gap-3" aria-label={t('navigation')}>{index > 0 && <Link className="button secondary" to={steps[index-1]}>{t('back')}</Link>}{index >= 0 && index < steps.length-1 && (index !== 0 || scheme ? <Link className="button" to={steps[index+1]}>{t('next')}</Link> : <p>{t('selectFirst')}</p>)}{index === -1 && <Link className="button secondary" to="/">{t('home')}</Link>}</nav><div className="mt-10"><Link className="underline" to="/dashboard">{t('dashboard')}</Link></div></main></div>;
+}
