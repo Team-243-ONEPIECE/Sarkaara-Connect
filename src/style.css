@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { font-family: 'Noto Sans Kannada', sans-serif; color: #172b29; background: #f5f8f6; }
+.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border-radius: .5rem; background: #115e59; color: white; padding: .75rem 1.5rem; font-weight: bold; }
+.secondary { background: white; color: #134e4a; border: 2px solid #115e59; }
+:focus-visible { outline: 3px solid #ca8a04; outline-offset: 3px; }
