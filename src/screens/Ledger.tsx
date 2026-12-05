@@ -34,6 +34,7 @@ export function Ledger({ scheme, onError }: { scheme: string; onError: () => voi
     if (!window.confirm(t(sample ? 'confirmSample' : 'confirmClear'))) return;
     setBusy(true);
     try {
+      await invalidateSampleSignal();
       await db.transaction('rw', db.ledger, async () => {
         await db.ledger.where('schemeId').equals(scheme).delete();
         if (sample) await db.ledger.bulkAdd(months.map((month, index) => ({ schemeId: scheme, month, status: index < 8 ? 'received' : index === 8 ? 'unknown' : 'not_received', sample: true })));
