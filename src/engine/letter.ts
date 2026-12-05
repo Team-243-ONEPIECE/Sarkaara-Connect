@@ -27,5 +27,5 @@ export function buildLetter(entries:LedgerEntry[],record:DocumentRecord | undefi
   }
  }
  const list=(months:string[])=>months.length?months.map(month=>formatMonth(month,language)).join(', '):t.none;
- return [sample?t.sample:'',language==='kn'?t.note:'',t.to,t.office,'',t.subject,'',`${t.applicant}: ${ref?.name ?? ''}`,`${t.pin}: ${pin}`,'',t.greeting,t.statement,`${t.missed}: ${list(missed)}`,`${t.received}: ${list(received)}`,`${t.count}: ${missed.length}`,`${t.amount}: ₹${(missed.length*amount).toLocaleString(language==='kn'?'kn-IN':'en-IN')}`,'',...(differences.length?[t.differences,...differences,'']:[]),t.request,'',t.closing,'',t.reference,t.date,t.signature,t.contact].filter((line,index,array)=>line!=='' || (index>0 && index<array.length-1)).join('\n').trim();
+ return [sample?t.sample:'',t.to,t.office,'',t.subject,'',`${t.applicant}: ${ref?.name ?? ''}`,`${t.pin}: ${pin}`,'',t.greeting,t.statement,`${t.missed}: ${list(missed)}`,`${t.received}: ${list(received)}`,`${t.count}: ${missed.length}`,`${t.amount}: ₹${(missed.length*amount).toLocaleString(language==='kn'?'kn-IN':'en-IN')}`,'',...(differences.length?[t.differences,...differences,'']:[]),t.request,'',t.closing,'',t.reference,t.date,t.signature,t.contact].filter((line,index,array)=>line!=='' || (index>0 && index<array.length-1)).join('\n').trim();
 }

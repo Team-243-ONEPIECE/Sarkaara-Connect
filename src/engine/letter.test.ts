@@ -11,3 +11,5 @@ describe('letter builder',()=>{
  it('formats months over the year boundary',()=>{expect(formatMonth('2025-12','en')).toContain('2025');expect(formatMonth('2026-01','en')).toContain('2026');expect(formatMonth('2026-01','kn')).toContain('2026');});
  it('lists actual document differences but not personal contact or statistics',()=>{const result=buildLetter([entry('2026-01','not_received')],rec,2000,'en')!;expect(result).toContain('Possible differences');expect(result).not.toContain('31 of 40');expect(result).toContain('Contact: ______');});
 });
+
+it('does not put the Kannada review notice in printable text',()=>{const result=buildLetter([entry('2026-01','not_received',true)],rec,2000,'kn')!;expect(result).not.toContain('ಕನ್ನಡ ಅನುವಾದವನ್ನು ಮಾತೃಭಾಷಿಕರು ಪರಿಶೀಲಿಸಬೇಕಿದೆ');expect(result).toContain('SAMPLE');expect(result).toContain('UNVERIFIED');});
