@@ -32,4 +32,4 @@ export type Answer = 'yes' | 'no' | 'unsure';
 export type ScholarshipStage = 'defective' | 'pending_institute' | 'pending_officer' | 'success_no_credit' | 'failed' | 'beneficiary_type_error' | 'sanctioned_not_initiated' | 'not_sure';
 export type DocumentRecord = { scholarshipStage?: ScholarshipStage; schemeId: string; documents: Partial<Record<DocumentKind, DocumentFields>>; answers: { active: Answer; seeded: Answer; head: Answer }; sample: boolean };
 
-export type FollowUp = { schemeId:string; outcome: '' | 'yes' | 'no' | 'not_yet'; wrongRule: string };
+export type FollowUp = { sample?:boolean; schemeId:string; outcome: '' | 'yes' | 'no' | 'not_yet'; wrongRule: string };

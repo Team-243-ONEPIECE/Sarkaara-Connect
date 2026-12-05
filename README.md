@@ -1,6 +1,6 @@
-# Saarkara Connect — Phase 6B
+# Saarkara Connect — Phase 7
 
-A local-first prototype for people with delayed benefit or scholarship payments. No data is sent anywhere. Kannada translations need native-speaker review.
+A local-first prototype for people with delayed benefit or scholarship payments. Personal details remain on the device. An optional, separately confirmed dashboard submission can send limited derived fields and an area PIN when configured; combined details can still be identifying. Kannada translations need native-speaker review.
 
 ## Setup
 
@@ -18,7 +18,7 @@ For an offline check, open the preview in a browser once online, wait for the se
 
 ## Libraries
 
-React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, Dexie (IndexedDB), vite-plugin-pwa, Noto Sans Kannada via Fontsource, @indic-transliteration/sanscript (bundled locally), and Vitest.
+React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, Dexie (IndexedDB), vite-plugin-pwa, Noto Sans Kannada via Fontsource, @indic-transliteration/sanscript (bundled locally), Vitest, Chart.js and react-chartjs-2.
 
 ## Structure
 
@@ -45,3 +45,13 @@ Kannada names are transliterated with Sanscript only when compared with a Latin-
 The installed Sanscript package declares a TOML dependency with npm audit advisories and no upstream fix. The app uses the bundled transliterator, not a TOML parser; dependency updates should be reviewed.
 
 - Phase 6B cross-script matching created with OpenAI Codex; transliteration and Kannada text require native-speaker review.
+
+## Dashboard and optional sharing
+
+Without configuration or a working connection, the dashboard uses entirely made-up SAMPLE data. To enable the optional demo backend, apply [schema.sql](./supabase/schema.sql) in a new Supabase project, then copy `.env.example` to `.env.local` and fill in the project URL and **anon/publishable key only**. Never use a service-role or secret key. Restart the app after changing environment variables. No live dashboard data is used by triage.
+
+A user must enable sharing in Privacy, enter an area PIN, review the exact enumerated fields and press Share. SAMPLE records are never uploaded. Names, DOB, addresses and free text are excluded. A PIN combined with other fields can still identify someone; this is not a guarantee of anonymity. Consent can be turned off in Privacy. Submissions are not automatically deleted by clearing local data.
+
+The table is insert-only for anon, with no direct reads, updates or deletes. Summary views intentionally execute with their owner’s rights to aggregate the RLS-protected table and suppress groups below five. No totals or percentages are displayed. Thresholds alone do not prevent re-identification or all differencing attacks across overlapping breakdowns or releases. This is demo-grade, has **no abuse protection**, and is not ready for sensitive real-world data or deployment without further privacy, database and security review. The SQL comments contain example permission checks.
+
+- Phase 7 SAMPLE dashboard, draft SQL and opt-in connection created with OpenAI Codex; Kannada needs native-speaker review.
