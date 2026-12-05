@@ -1,0 +1,44 @@
+category,a,b,expected
+name,Lakshmamma K,K Lakshmamma,WORD_ORDER
+name,K Lakshmi,Kamala Lakshmi,INITIAL_VS_FULL
+name,Lakshmamma,Lakshamma,SPELLING_VARIANT
+name,Lakshmamma K,Lakshmamma,MISSING_TOKEN
+name,Lakshmamma,Savitha,DIFFERENT_NAME
+name,LAKSHMAMMA K.,Lakshmamma K,FORMAT_ONLY
+name,ರವಿ,Ravi,TRANSLITERATED_MATCH
+name,ಲಕ್ಷ್ಮಮ್ಮ,Lakshmamma,TRANSLITERATED_MATCH
+name,ಲಕ್ಷ್ಮಮ್ಮ ಕೆ.,Lakshmamma K,TRANSLITERATED_MATCH
+name,ಶ್ರೀಮತಿ ಸವಿತಾ,Savitha,TRANSLITERATED_MATCH
+name,ಮಂಜುಳಾ,Manjula,TRANSLITERATED_MATCH
+name,ಸುನೀತಾ,Sunita,TRANSLITERATED_MATCH
+name,ಮೀನಾ,Meena,TRANSLITERATED_MATCH
+name,ಗೀತಾ,Geetha,TRANSLITERATED_MATCH
+name,Ravi,Raju,DIFFERENT_NAME
+date,01/02/2000,2000-02-01,DOB_FORMAT
+date,01/02/2000,02/01/2000,DOB_MISMATCH
+date,29/02/2023,2023-02-28,INVALID_DATE
+date,29/02/2024,2024-02-29,DOB_FORMAT
+date,2000-01-01,2000-01-01,EXACT
+date,,2000-01-01,NOT_COMPARED
+pin,560098,560068,PINCODE_MISMATCH
+pin,560098,560098,EXACT
+pin,,560068,NOT_COMPARED
+pin,Main 560098,Other 560098,ADDRESS_PARTIAL
+pin,Main 560098,Main 560068,PINCODE_MISMATCH
+household,no,unsure,you
+household,yes,unsure,none
+household,unsure,unsure,none
+household,yes,no,you
+account,no,unsure,you
+account,yes,unsure,none
+account,unsure,no,you
+account,unsure,unsure,none
+stage,defective,unsure,you
+stage,pending_institute,unsure,institute
+stage,pending_officer,unsure,system
+stage,success_no_credit,yes,bank
+stage,success_no_credit,no,bank+you
+stage,failed,unsure,you+bank
+stage,beneficiary_type_error,unsure,institute
+stage,sanctioned_not_initiated,unsure,system
+stage,not_sure,unsure,unknown
