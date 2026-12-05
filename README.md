@@ -62,3 +62,7 @@ The table is insert-only for anon, with no direct reads, updates or deletes. Sum
 `npm run eval` runs made-up, team-written cases in [cases.csv](./eval/cases.csv) and reports results by category. It is not an independent real-world accuracy study. See the [demo script](./docs/demo-script.md), [privacy check](./docs/privacy-check.md), and [known limitations](./docs/known-limitations.md).
 
 - Phase 8 evaluation and fixes created with OpenAI Codex; see the linked documents for what was and was not verified.
+
+## Optional result voice
+
+Kannada result audio uses local files generated separately with ElevenLabs; English uses only a local English system speech voice. Playback is opt-in. No Kannada clips are included until a developer generates and reviews them. See the [voice scripts and generation instructions](./docs/voice-script.md); generation sends only fixed Kannada text to ElevenLabs and is not part of the offline application flow.

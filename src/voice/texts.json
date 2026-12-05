@@ -1,0 +1,20 @@
+{
+  "en": {
+    "paperwork": "Likely your paperwork, and fixable.",
+    "paperwork_systemic": "Likely your paperwork, and fixable. Part of the delay may be systemic.",
+    "system": "Probably not your documents.",
+    "check": "Can’t tell yet. Check the document details.",
+    "unknown": "Can’t tell yet. Ask for the reason in writing.",
+    "sch_pending_institute": "Contact the institute nodal officer.",
+    "sch_success_no_credit": "Check DBT seeding and ask the bank, with your payment reference. Do not enter it here."
+  },
+  "kn": {
+    "paperwork": "ಬಹುಶಃ ನಿಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ಸಮಸ್ಯೆ ಇದೆ; ಅದನ್ನು ಸರಿಪಡಿಸಬಹುದು.",
+    "paperwork_systemic": "ಬಹುಶಃ ನಿಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ಸಮಸ್ಯೆ ಇದೆ; ಅದನ್ನು ಸರಿಪಡಿಸಬಹುದು. ವಿಳಂಬದ ಒಂದು ಭಾಗವು ವ್ಯವಸ್ಥೆಗೆ ಸಂಬಂಧಿಸಿರಬಹುದು.",
+    "system": "ಬಹುಶಃ ನಿಮ್ಮ ದಾಖಲೆಗಳ ಸಮಸ್ಯೆಯಲ್ಲ.",
+    "check": "ಇನ್ನೂ ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ. ದಾಖಲೆ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "unknown": "ಇನ್ನೂ ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ. ಕಾರಣವನ್ನು ಬರವಣಿಗೆಯಲ್ಲಿ ಕೇಳಿ.",
+    "sch_pending_institute": "ಸಂಸ್ಥೆಯ ನೋಡಲ್ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+    "sch_success_no_credit": "DBT ಜೋಡಣೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪಾವತಿ ಉಲ್ಲೇಖದೊಂದಿಗೆ ಬ್ಯಾಂಕಿನಲ್ಲಿ ಕೇಳಿ. ಅದನ್ನು ಇಲ್ಲಿ ನಮೂದಿಸಬೇಡಿ."
+  }
+}
