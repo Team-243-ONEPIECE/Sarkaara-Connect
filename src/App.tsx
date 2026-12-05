@@ -9,6 +9,7 @@ import { Placeholder } from './screens/Placeholder';
 import { Ledger } from './screens/Ledger';
 import { Documents } from './screens/Documents';
 import { Result } from './screens/Result';
+import { Letter } from './screens/Letter';
 export function App() {
  const { i18n } = useTranslation(); const { pathname } = useLocation();
  const [scheme, setScheme] = useState(''); const [share, setShare] = useState(false); const [error, setError] = useState(false);
@@ -18,5 +19,5 @@ export function App() {
  useEffect(() => { document.documentElement.lang = i18n.language; }, [i18n.language]);
  const setStorageError = useCallback(() => setError(true), []);
  const save = (key: string, value: string | boolean) => { void db.settings.put({ key, value }).catch(() => setError(true)); };
- return <Layout index={index} scheme={scheme} error={error} saveLanguage={value => save('language', value)}>{index === 0 ? <Home scheme={scheme} onSelect={value => { setScheme(value); save('scheme', value); }} /> : index === 1 ? <Consent share={share} onChange={value => { setShare(value); save('consent', value); }} /> : index === 2 ? <Ledger scheme={scheme} onError={setStorageError} /> : index === 3 ? <Documents scheme={scheme} onError={setStorageError} onDirty={setDocumentsDirty} /> : index === 4 ? <Result scheme={scheme} onError={setStorageError} dirty={documentsDirty} /> : <Placeholder dashboard={index === -1} />}</Layout>;
+ return <Layout index={index} scheme={scheme} error={error} saveLanguage={value => save('language', value)}>{index === 0 ? <Home scheme={scheme} onSelect={value => { setScheme(value); save('scheme', value); }} /> : index === 1 ? <Consent share={share} onChange={value => { setShare(value); save('consent', value); }} /> : index === 2 ? <Ledger scheme={scheme} onError={setStorageError} /> : index === 3 ? <Documents scheme={scheme} onError={setStorageError} onDirty={setDocumentsDirty} /> : index === 4 ? <Result scheme={scheme} onError={setStorageError} dirty={documentsDirty} /> : index === 5 ? <Letter scheme={scheme} onError={setStorageError} dirty={documentsDirty} /> : <Placeholder dashboard={index === -1} />}</Layout>;
 }

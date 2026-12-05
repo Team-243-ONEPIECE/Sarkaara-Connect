@@ -5,3 +5,12 @@ body { font-family: 'Noto Sans Kannada', sans-serif; color: #172b29; background:
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border-radius: .5rem; background: #115e59; color: white; padding: .75rem 1.5rem; font-weight: bold; }
 .secondary { background: white; color: #134e4a; border: 2px solid #115e59; }
 :focus-visible { outline: 3px solid #ca8a04; outline-offset: 3px; }
+.letter-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+@media print {
+  @page { size: A4; margin: 18mm; }
+  body { background: white; color: black; }
+  .screen-only { display: none !important; }
+  main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .letter-print { border: 0 !important; padding: 0 !important; margin: 0 !important; }
+  .letter-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
