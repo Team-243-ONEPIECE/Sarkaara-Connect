@@ -1,4 +1,4 @@
-# Saarkara Connect — Phase 7
+# Saarkara Connect — Phase 8
 
 A local-first prototype for people with delayed benefit or scholarship payments. Personal details remain on the device. An optional, separately confirmed dashboard submission can send limited derived fields and an area PIN when configured; combined details can still be identifying. Kannada translations need native-speaker review.
 
@@ -10,6 +10,7 @@ Requires Node.js 20.19+ or 22.12+ and npm.
 npm install
 npm run dev
 npm test
+npm run eval
 npm run build
 npm run preview
 ```
@@ -55,3 +56,9 @@ A user must enable sharing in Privacy, enter an area PIN, review the exact enume
 The table is insert-only for anon, with no direct reads, updates or deletes. Summary views intentionally execute with their owner’s rights to aggregate the RLS-protected table and suppress groups below five. No totals or percentages are displayed. Thresholds alone do not prevent re-identification or all differencing attacks across overlapping breakdowns or releases. This is demo-grade, has **no abuse protection**, and is not ready for sensitive real-world data or deployment without further privacy, database and security review. The SQL comments contain example permission checks.
 
 - Phase 7 SAMPLE dashboard, draft SQL and opt-in connection created with OpenAI Codex; Kannada needs native-speaker review.
+
+## Evaluation and demo
+
+`npm run eval` runs made-up, team-written cases in [cases.csv](./eval/cases.csv) and reports results by category. It is not an independent real-world accuracy study. See the [demo script](./docs/demo-script.md), [privacy check](./docs/privacy-check.md), and [known limitations](./docs/known-limitations.md).
+
+- Phase 8 evaluation and fixes created with OpenAI Codex; see the linked documents for what was and was not verified.
