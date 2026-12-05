@@ -63,7 +63,7 @@ export function compareDates(left:string,right:string): MatchResult {
 export function compareAddresses(left:string,right:string): MatchResult {
  if(!left.trim() || !right.trim()) return result(['NOT_COMPARED']);
  if(left===right) return result(['EXACT']);
- const pins=(s:string) => s.match(/(?<!\d)\d{6}(?!\d)/g) ?? [];
+ const pins=(s:string): string[] => s.match(/(?<!\d)\d{6}(?!\d)/g) ?? [];
  const a=pins(left), b=pins(right); const flags:Flag[]=[];
  if(a.length && b.length && (a.length !== b.length || a.some(pin=>!b.includes(pin)))) flags.push('PINCODE_MISMATCH');
  const words=(s:string) => new Set(s.normalize('NFC').toLocaleLowerCase().replace(/\d{6}/g,' ').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean));
