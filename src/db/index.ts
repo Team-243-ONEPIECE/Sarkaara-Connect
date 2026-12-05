@@ -4,6 +4,7 @@ class AppDB extends Dexie {
   settings!: Table<{ key: string; value: string | boolean }, string>;
   ledger!: Table<LedgerEntry, number>;
   documents!: Table<DocumentRecord, string>;
+  followups!: Table<FollowUp, string>;
   constructor() {
     super('saarkara-connect');
     this.version(1).stores({ settings: 'key', ledger: '++id, schemeId, month' });
@@ -20,6 +21,7 @@ class AppDB extends Dexie {
     });
     this.version(3).stores({ ledger: '++id, schemeId, month, &[schemeId+month]' });
     this.version(4).stores({ documents: 'schemeId' });
+    this.version(5).stores({ followups: 'schemeId' });
   }
 }
 export const db = new AppDB();
@@ -28,3 +30,5 @@ export type DocumentKind = 'aadhaar' | 'ration' | 'passbook' | 'portal';
 export type DocumentFields = { name: string; dob: string; address: string };
 export type Answer = 'yes' | 'no' | 'unsure';
 export type DocumentRecord = { schemeId: string; documents: Partial<Record<DocumentKind, DocumentFields>>; answers: { active: Answer; seeded: Answer; head: Answer }; sample: boolean };
+
+export type FollowUp = { schemeId:string; outcome: '' | 'yes' | 'no' | 'not_yet'; wrongRule: string };
