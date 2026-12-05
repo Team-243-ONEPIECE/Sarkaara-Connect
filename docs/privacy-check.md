@@ -12,7 +12,9 @@
 
 ## Temporary viewer
 
-The app supports temporary, on-device JPEG, PNG, WebP and PDF previews using in-memory object URLs. The application does not extract text, store or upload the file or its filename. It revokes preview URLs on removal, replacement, persona load, scheme change and leaving the Documents screen; reaching Clear all data also leaves that screen. A PDF opened separately is managed by its browser tab and should be closed separately. File type and size validation is covered by automated tests; browser behavior should be verified on the target devices.
+The app supports temporary, on-device JPEG, PNG, WebP and PDF previews using in-memory object URLs. The application can extract text only when the user explicitly starts experimental on-device OCR on an image; it does not store or upload the file or its filename. Raw recognized text is held in memory and filtered before display, not saved or uploaded. A filtered suggestion enters a typed field only when selected and is persisted only if the user then saves. It revokes preview URLs on removal, replacement, persona load, scheme change and leaving the Documents screen; reaching Clear all data also leaves that screen. A PDF opened separately is managed by its browser tab and should be closed separately. File type and size validation is covered by automated tests; browser behavior should be verified on the target devices.
+
+The OCR worker, core and language models are fetched only from the app origin, and the service worker may cache those fixed model assets after use; image bytes and OCR output are not included in that cache. Tesseract’s own persistent language cache is disabled. In fictional browser checks, cancel, remove, replacement and navigation terminated the worker. OCR digit filtering is a conservative heuristic and may miss numbers if recognition substitutes letters or splits content unexpectedly; review before using suggestions. OCR with cached assets was tested while an uncached network probe was blocked; a fresh offline preview without cached OCR assets showed the manual-typing fallback.
 
 ## Important limits
 
