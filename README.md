@@ -1,4 +1,4 @@
-# Saarkara Connect — Phase 1
+# Saarkara Connect — Phase 2
 
 A local-first prototype for people with delayed benefit or scholarship payments. No data is sent anywhere. Kannada translations need native-speaker review.
 
@@ -22,8 +22,10 @@ React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, D
 
 ## Structure
 
-`src/db` contains local storage; `src/i18n` contains translations. The simple navigation is in `src/main.tsx`; `src/screens`, `src/components`, and `src/engine` are reserved for subsequent phases. `rules` is for JSON scheme rules; `eval` and `docs` are reserved for evaluation and documentation. Placeholder steps intentionally do not perform matching, triage, or letter generation.
+`src/db` contains local storage; `src/i18n` contains translations. Screens are in `src/screens`, shared navigation is in `src/components`, and ledger calculations are in `src/engine`. `rules` holds scheme data, including an explicitly unverified amount; `eval` and `docs` are reserved for evaluation and documentation. The ledger stores each scheme and month on this device; SAMPLE entries are marked. Placeholder steps intentionally do not perform matching, triage, or letter generation.
 
 ## AI use log
 
 - Phase 1 scaffold and documentation created with OpenAI Codex; team review and Kannada native-speaker review are needed.
+
+- Phase 2 ledger scaffold and tests created with OpenAI Codex; Kannada native-speaker review is needed.
