@@ -23,7 +23,7 @@ React 18, Vite, TypeScript, Tailwind CSS, React Router, i18next/react-i18next, D
 
 ## Structure
 
-`src/db` contains local storage; `src/i18n` contains translations. Screens are in `src/screens`, shared navigation is in `src/components`, and ledger and document comparisons are in `src/engine`. `rules` holds scheme data, including an explicitly unverified amount; `eval` and `docs` are reserved for evaluation and documentation. The ledger and optional document details are stored on this device; made-up SAMPLE data is marked. Document comparisons indicate possible mismatches, not causes of delayed payments. Gruha Lakshmi triage is guidance based on unverified draft routes. Area signals are made-up SAMPLE data only and are removed when inputs are edited. The written request and follow-up are available for Gruha Lakshmi. Scholarship status, draft triage and written requests are available; all stage guidance is UNVERIFIED.
+`src/db` contains local storage; `src/i18n` contains translations. Screens are in `src/screens`, shared navigation is in `src/components`, and ledger and document comparisons are in `src/engine`. `rules` holds scheme data, including an explicitly unverified amount; `eval` and `docs` are reserved for evaluation and documentation. The ledger and optional typed document details are stored on this device; document photos and PDFs may be viewed temporarily in memory on the Documents screen, with no OCR, app storage or upload; made-up SAMPLE data is marked. Document comparisons indicate possible mismatches, not causes of delayed payments. Gruha Lakshmi triage is guidance based on unverified draft routes. Area signals are made-up SAMPLE data only and are removed when inputs are edited. The written request and follow-up are available for Gruha Lakshmi. Scholarship status, draft triage and written requests are available; all stage guidance is UNVERIFIED.
 
 ## AI use log
 
@@ -66,3 +66,7 @@ The table is insert-only for anon, with no direct reads, updates or deletes. Sum
 ## Optional result voice
 
 Kannada result audio uses local files generated separately with ElevenLabs; English uses only a local English system speech voice. Playback is opt-in. No Kannada clips are included until a developer generates and reviews them. See the [voice scripts and generation instructions](./docs/voice-script.md); generation sends only fixed Kannada text to ElevenLabs and is not part of the offline application flow.
+
+## Temporary document viewer
+
+The Documents screen can temporarily display a JPEG, PNG, WebP or PDF (up to 10 MB) to help users type details themselves. The app creates an in-memory object URL, does not store or upload the file or filename, and revokes the URL when removed, replaced, when a persona is loaded, on a scheme change, or when leaving the page. Clear all data is reached after leaving Documents, which also revokes the URLs. PDFs include an Open link for browsers that cannot display an inline preview. The viewer does not perform OCR or change the information used for results or sharing. A PDF opened in a separate browser tab is managed by that tab and should be closed separately.

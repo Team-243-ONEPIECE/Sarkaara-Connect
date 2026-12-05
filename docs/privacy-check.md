@@ -10,6 +10,10 @@
 - Unsaved-document warning markers contain only scheme flags in session storage, not document text. They persist through refresh in the same tab; if session storage is unavailable, only the in-memory warning is available.
 - The local clear-all control deletes the app's stored settings, ledger, documents and follow-ups; it does not remove previously submitted remote records. This action was inspected, not exercised against a live backend.
 
+## Temporary viewer
+
+The app supports temporary, on-device JPEG, PNG, WebP and PDF previews using in-memory object URLs. The application does not extract text, store or upload the file or its filename. It revokes preview URLs on removal, replacement, persona load, scheme change and leaving the Documents screen; reaching Clear all data also leaves that screen. A PDF opened separately is managed by its browser tab and should be closed separately. File type and size validation is covered by automated tests; browser behavior should be verified on the target devices.
+
 ## Important limits
 
 A six-digit area PIN combined with other fields may identify someone. Suppressing small groups does not prevent every differencing or re-identification attack. The backend is demo-grade, has no abuse protection, and must not be treated as safe for sensitive real-world data without further review. The reported curl checks cover only the operations listed above; they do not verify the full SQL or RLS policy behavior.

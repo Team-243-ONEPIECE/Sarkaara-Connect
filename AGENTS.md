@@ -1,5 +1,5 @@
 # Permanent product rules
-- Never collect Aadhaar numbers, OTPs, bank account numbers, phone numbers or document photos.
+- Never collect Aadhaar numbers, OTPs, bank account numbers or phone numbers. Document photos and PDFs may be viewed temporarily on-device in memory only; never store, transmit, or extract text from them.
 - Personal details stay on the device. No external AI calls. The Phase 7 dashboard is the only analytics exception: an optional, separately confirmed submission may send only the explicitly listed derived fields and area PIN. Combined fields can still be identifying; never send names or document details.
 - Core flow must work offline. No external CDNs.
 - Scheme rules live in JSON files in /rules. Never invent official rules, amounts or URLs; mark unverified values "UNVERIFIED".
