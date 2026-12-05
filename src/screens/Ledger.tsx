@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import rule from '../../rules/gruha_lakshmi.json';
 import { db, type LedgerEntry } from '../db';
+import { LoadingState } from '../components/LoadingState';
 import { invalidateSampleSignal } from '../db/sample';
 import { lastTwelveMonths, summarizeLedger } from '../engine/ledger';
 
@@ -44,7 +45,7 @@ export function Ledger({ scheme, onError }: { scheme: string; onError: () => voi
   }
   if (!scheme) return <p>{t('selectSchemeLedger')}</p>;
   if (scheme === 'scholarship') return <p>{t('scholarshipInfo')}</p>;
-  if (loading) return <p>{t('loading')}</p>;
+  if (loading) return <LoadingState/>;
   const summary = summarizeLedger(months, entries, rule.amount_inr);
   return <div className="space-y-6"><section className="rounded-lg border border-teal-800 bg-white p-4 space-y-2"><p><strong>{t('monthsMissed')}:</strong> {summary.missedCount}</p><p><strong>{t('currentGap')}:</strong> {summary.currentGap ? t('gapLength', { start: summary.currentGap.start, count: summary.currentGap.length }) : t('noGap')}</p><p><strong>{t('estimate')}:</strong> ₹{summary.estimatedAmount.toLocaleString(i18n.language === 'kn' ? 'kn-IN' : 'en-IN')}</p><p>{t('unverified')}</p></section><div className="flex flex-wrap gap-3"><button className="button secondary" disabled={busy} onClick={() => void replace(true)}>{t('loadSample')}</button><button className="button secondary" disabled={busy} onClick={() => void replace(false)}>{t('clear')}</button></div><div className="space-y-3">{[...months].reverse().map(month => {
     const entry = entries.find(item => item.month === month); const status = entry?.status ?? 'unknown';
