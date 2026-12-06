@@ -109,7 +109,11 @@ function docCard(d) {
       const input = f.type === "select"
         ? h("select", { id, onchange: set }, h("option", { value: "" }, t("choose")), f.options.map(o => h("option", { value: o.value, selected: values[f.key] === o.value }, L(o.label))))
         : h("input", { id, type: f.type, value: values[f.key] || "", maxlength: f.key.endsWith("last4") ? 4 : 80, inputmode: f.key.endsWith("last4") ? "numeric" : null, oninput: set });
-      return h("div", {}, h("label", { for: id }, L(f.label)), input);
+      const field = h("div", {}, h("label", { for: id }, L(f.label)), input);
+      if (f.key === "dob" && f.type === "date" && window.GlassDate) {
+        try { window.GlassDate.enhance(field, input, LANG); } catch (error) { console.error(error); }
+      }
+      return field;
     })));
 }
 
