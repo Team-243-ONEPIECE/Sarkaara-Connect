@@ -22,3 +22,12 @@ html[lang=kn] .sc-en,html:not([lang=kn]) .sc-kn{display:none}.sc-scene{position:
 .sc-hero__visual{aspect-ratio:2.05/1;overflow:hidden;mask-image:radial-gradient(ellipse 76% 84% at 50% 50%,#000 68%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 76% 84% at 50% 50%,#000 68%,transparent 100%)}
 .sc-hero__visual img,.sc-hero__visual video{object-fit:cover;object-position:50% 100%}
 @media(max-width:800px){.sc-hero__visual{aspect-ratio:1.9/1}}
+/* Small landing-page refinements. */
+.sc-hero__visual-wrap{min-width:0;width:100%}.sc-hero__support{margin:12px 0 0;color:#526158;font-size:.9rem}.sc-hero__features{margin:25px 0 0;color:#3e604d;font-size:.82rem;font-weight:600;line-height:1.6}.sc-hero__features span{padding:0 .3em;color:#7a9b86}.sc-hero__hint{display:none;margin:8px 0 0;text-align:center;color:#496556;font-size:.78rem}.sc-hero__visual.is-dark + .sc-hero__hint{display:block}.sc-hero__visual .sc-visual__dark{filter:brightness(1.3)}
+.sc-hero__visual{mask-image:radial-gradient(ellipse 74% 84% at 50% 50%,#000 62%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 74% 84% at 50% 50%,#000 62%,transparent 100%)}
+.sc-hero h2{animation:sc-headline-in .7s ease-out both}@keyframes sc-headline-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.sc-hero h2{animation:none}.sc-hero__visual.is-dark + .sc-hero__hint{display:none}.sc-hero__action:hover{transform:none}}
+@media(hover:none),(pointer:coarse){.sc-hero__visual.is-dark + .sc-hero__hint{display:none}}
+/* Decorative pointer-reactive grid; the underlying static grid remains the fallback. */
+.sc-hero__grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.sc-hero__visual-wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.sc-hero__grid{display:none}}

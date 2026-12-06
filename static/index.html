@@ -4,17 +4,23 @@
 <body class="sc-landing">
 <nav class="sc-landing__nav" aria-label="Main navigation"><span>Sarkaara-Connect</span></nav>
 <section class="sc-hero" aria-labelledby="sc-hero-title">
+  <canvas class="sc-hero__grid" aria-hidden="true"></canvas>
   <div class="sc-hero__content">
     <p class="sc-hero__eyebrow"><span aria-hidden="true">✳</span> Sarkaara-Connect</p>
     <h2 id="sc-hero-title"><span class="sc-en">A little clarity, <em>closer to you.</em></span><span class="sc-kn">ನಿಮ್ಮ ಯೋಜನೆಗೆ <em>ಸ್ಪಷ್ಟ ಮಾರ್ಗ.</em></span></h2>
     <p class="sc-hero__intro"><span class="sc-en">Get help with Gruha Lakshmi, SSP and NSP. Check your documents, understand possible issues, and find your next step.</span><span class="sc-kn">ಗೃಹ ಲಕ್ಷ್ಮಿ, SSP ಮತ್ತು NSP ಯೋಜನೆಗಳಿಗೆ ಸಹಾಯ ಪಡೆಯಿರಿ. ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ, ಸಂಭವನೀಯ ಸಮಸ್ಯೆಗಳನ್ನು ತಿಳಿದು ಮುಂದಿನ ಹೆಜ್ಜೆ ಕಂಡುಕೊಳ್ಳಿ.</span></p>
     <a class="sc-hero__action" href="/static/start.html"><span class="sc-en">Get Started</span><span class="sc-kn">ಪ್ರಾರಂಭಿಸಿ</span><span aria-hidden="true"> ↗</span></a>
+    <p class="sc-hero__support">Choose a scheme and check what you need.</p>
+    <p class="sc-hero__features">Scheme guidance <span aria-hidden="true">·</span> Document checks <span aria-hidden="true">·</span> Next steps</p>
   </div>
+  <div class="sc-hero__visual-wrap">
   <div class="sc-hero__visual" aria-hidden="true">
     <img class="sc-visual__lit" src="/static/vidhana-lit.jpg" alt="">
     <img class="sc-visual__dark" src="/static/vidhana-dark.png" alt="">
     <img class="sc-visual__reveal" src="/static/vidhana-lit.jpg" alt="">
     <video muted playsinline preload="none" tabindex="-1"></video>
+  </div>
+  <p class="sc-hero__hint">Move your cursor over the building to reveal the lights.</p>
   </div>
 </section>
 <section class="sc-loading" hidden aria-label="Loading scheme help desk">
@@ -25,5 +31,5 @@
     <div class="sc-loading__panel"><div class="sc-loading__bar sc-loading__title"></div><div class="sc-loading__bar"></div><div class="sc-loading__bar sc-loading__short"></div></div>
   </div>
 </section>
-<script src="/static/hero-video.js"></script><script src="/static/hero-loading.js"></script>
+<script src="/static/hero-grid.js"></script><script src="/static/hero-video.js"></script><script src="/static/hero-loading.js"></script>
 </body></html>
